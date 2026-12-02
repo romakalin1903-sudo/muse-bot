@@ -419,11 +419,11 @@ async def cmd_stats(msg: types.Message):
     )
 
 # ---------- webhook + запуск ----------
-async def on_startup():
+async def on_startup(app):
     await bot.set_webhook(WEBHOOK_URL)
     print(f"✨ Webhook установлен: {WEBHOOK_URL}")
 
-async def on_shutdown():
+async def on_shutdown(app):
     await bot.delete_webhook()
 
 app = web.Application()
