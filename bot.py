@@ -423,10 +423,12 @@ async def on_startup(app):
     await bot.set_webhook(WEBHOOK_URL)
     print(f"✨ Webhook установлен: {WEBHOOK_URL}")
 
-async def on_shutdown(app):
-    await bot.delete_webhook()
+# Health check для UptimeRobot
+async def health_check(request):
+    return web.Response(text="OK")
 
 app = web.Application()
+app.router.add_get('/', health_check)
 app.on_startup.append(on_startup)
 app.on_shutdown.append(on_shutdown)
 
