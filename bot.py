@@ -419,9 +419,13 @@ async def cmd_stats(msg: types.Message):
     )
 
 # ---------- webhook + запуск ----------
+
 async def on_startup(app):
     await bot.set_webhook(WEBHOOK_URL)
     print(f"✨ Webhook установлен: {WEBHOOK_URL}")
+
+async def on_shutdown(app):
+    await bot.delete_webhook()
 
 # Health check для UptimeRobot
 async def health_check(request):
