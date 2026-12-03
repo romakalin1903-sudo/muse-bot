@@ -478,6 +478,7 @@ async def cmd_stats(m: types.Message):
     await m.answer(f"📊 Пользователей: {len(users)}\n"
                    f"Идей выдано: {total}\n⭐ Звёзд заработано: {stars}")
 
+<<<<<<< HEAD
 
 @dp.message()
 async def fallback(m: types.Message):
@@ -489,6 +490,19 @@ async def fallback(m: types.Message):
 
 async def health(request):
     return web.Response(text="OK")
+=======
+# ---------- webhook + запуск ----------
+async def on_startup(app):
+    try:
+        await bot.set_webhook(WEBHOOK_URL)
+        print(f"✨ Webhook установлен: {WEBHOOK_URL}")
+    except Exception as e:
+        print(f"❌ Ошибка установки webhook: {e}")
+
+async def on_shutdown(app):
+    # НЕ удаляем webhook — иначе после каждого рестарта Render бот глохнет
+    print("🛑 Сервис останавливается, webhook оставляем на месте")
+>>>>>>> 55c6412a9192366d1226cf0ba6543a6894a749b1
 
 
 async def on_startup(app):
@@ -504,7 +518,10 @@ async def on_shutdown(app):
 
 
 app = web.Application()
+<<<<<<< HEAD
 app.router.add_get("/", health)
+=======
+>>>>>>> 55c6412a9192366d1226cf0ba6543a6894a749b1
 app.on_startup.append(on_startup)
 app.on_shutdown.append(on_shutdown)
 SimpleRequestHandler(dispatcher=dp, bot=bot).register(app, path="/webhook")
