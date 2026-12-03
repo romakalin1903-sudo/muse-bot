@@ -427,11 +427,8 @@ async def on_startup(app):
         print(f"❌ Ошибка установки webhook: {e}")
 
 async def on_shutdown(app):
-    try:
-        await bot.delete_webhook()
-        print("🗑️ Webhook удалён")
-    except Exception as e:
-        print(f"⚠️ Ошибка удаления webhook: {e}")
+    # НЕ удаляем webhook — иначе после каждого рестарта Render бот глохнет
+    print("🛑 Сервис останавливается, webhook оставляем на месте")
 
 app = web.Application()
 app.on_startup.append(on_startup)
