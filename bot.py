@@ -419,12 +419,19 @@ async def cmd_stats(msg: types.Message):
     )
 
 # ---------- webhook + запуск ----------
-async def on_startup():
-    await bot.set_webhook(WEBHOOK_URL)
-    print(f"✨ Webhook установлен: {WEBHOOK_URL}")
+async def on_startup(app):
+    try:
+        await bot.set_webhook(WEBHOOK_URL)
+        print(f"✨ Webhook установлен: {WEBHOOK_URL}")
+    except Exception as e:
+        print(f"❌ Ошибка установки webhook: {e}")
 
-async def on_shutdown():
-    await bot.delete_webhook()
+async def on_shutdown(app):
+    try:
+        await bot.delete_webhook()
+        print("🗑️ Webhook удалён")
+    except Exception as e:
+        print(f"⚠️ Ошибка удаления webhook: {e}")
 
 app = web.Application()
 app.on_startup.append(on_startup)
