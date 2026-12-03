@@ -421,11 +421,19 @@ async def cmd_stats(msg: types.Message):
 # ---------- webhook + запуск ----------
 
 async def on_startup(app):
-    await bot.set_webhook(WEBHOOK_URL)
-    print(f"✨ Webhook установлен: {WEBHOOK_URL}")
+    try:
+        await bot.set_webhook(WEBHOOK_URL)
+        print(f"✨ Webhook установлен: {WEBHOOK_URL}")
+    except Exception as e:
+        print(f"❌ Ошибка установки webhook: {e}")
+        # Не падаем, продолжаем работу — webhook можно настроить вручную через API
 
 async def on_shutdown(app):
-    await bot.delete_webhook()
+    try:
+        await bot.delete_webhook()
+        print("🗑️ Webhook удалён")
+    except Exception as e:
+        print(f"⚠️ Ошибка удаления webhook: {e}")
 
 # Health check для UptimeRobot
 async def health_check(request):
